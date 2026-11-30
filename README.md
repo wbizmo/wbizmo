@@ -1,6 +1,6 @@
 <p align="center"><strong>HELLO THERE — I'M WILLIAMS 👋</strong></p>
 
-<p align="center"><strong>Software Engineer · Backend · Platform · Infrastructure · Distributed Systems · Security · IoT & Connected Systems</strong></p>
+<p align="center"><strong>Software Engineer · Backend · Platform · Infrastructure</strong></p>
 
 I build <strong>production software across backend engineering, platform infrastructure, distributed systems, security tooling, IoT and connected devices, web and mobile applications, desktop clients, developer tooling, financial and business platforms, CMS products, data and decision systems, and cloud services</strong>.
 
