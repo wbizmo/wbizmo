@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Software Engineer · Backend · Platform · Infrastructure</strong></p>
 
-I build <strong>production software across backend engineering, platform infrastructure, distributed systems, security tooling, IoT and connected devices, web and mobile applications, desktop clients, developer tooling, financial and business platforms, CMS products, data and decision systems.</strong>.
+I build <strong>production software across backend engineering, platform infrastructure, distributed systems, security tooling, IoT and connected devices, web and mobile applications, desktop clients, developer tooling, financial and business platforms, CMS products, data and decision systems</strong>.
 
 My work spans the full path from client, device, or protocol to production infrastructure: <strong>application architecture, APIs, transport and service contracts, authentication and authorization, data systems, messaging, queues, integrations, concurrency control, deployment, observability, reliability, and operational recovery</strong>.
 
