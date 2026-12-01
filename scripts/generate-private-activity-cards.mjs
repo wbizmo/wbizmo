@@ -1,5 +1,5 @@
 import { mkdir, rename, writeFile } from 'node:fs/promises';
-import { assertAuthenticatedLogin, escapeXml, selectProfileLanguageRepositories, summarizeLanguages } from './profile-stats-core.mjs';
+import { assertAuthenticatedLogin, createGitHubGraphQLClient, escapeXml, selectProfileLanguageRepositories, summarizeLanguages } from './profile-stats-core.mjs';
 
 const token = process.env.PROFILE_STATS_TOKEN;
 const login = process.env.PROFILE_LOGIN || 'wbizmo';
@@ -7,27 +7,7 @@ const utcOffset = 1;
 
 if (!token) throw new Error('PROFILE_STATS_TOKEN is required');
 
-async function gql(query, variables = {}) {
-  const response = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: {
-      authorization: `Bearer ${token}`,
-      'content-type': 'application/json',
-      'user-agent': `${login}-private-activity-cards`,
-    },
-    body: JSON.stringify({ query, variables }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`GitHub GraphQL request failed with HTTP ${response.status}`);
-  }
-
-  const payload = await response.json();
-  if (payload.errors?.length) {
-    throw new Error('GitHub GraphQL request failed; verify PROFILE_STATS_TOKEN permissions and SSO authorization');
-  }
-  return payload.data;
-}
+const gql = createGitHubGraphQLClient({ token, userAgent: `${login}-private-activity-cards` });
 
 const identity = await gql(`
 query AuthenticatedViewer {

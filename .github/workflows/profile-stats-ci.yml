@@ -8,6 +8,7 @@ on:
       - 'scripts/generate-private-profile-stats.mjs'
       - 'scripts/activate-private-profile-stats.mjs'
       - 'tests/*.test.mjs'
+      - 'README.md'
       - '.github/workflows/profile-stats*.yml'
       - 'docs/superpowers/**'
   push:
@@ -18,6 +19,7 @@ on:
       - 'scripts/generate-private-profile-stats.mjs'
       - 'scripts/activate-private-profile-stats.mjs'
       - 'tests/*.test.mjs'
+      - 'README.md'
       - '.github/workflows/profile-stats*.yml'
 
 permissions:

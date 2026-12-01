@@ -134,8 +134,10 @@ test('profile stats workflow is scheduled, manual, main-push triggered, secret-b
   assert.match(source, /git fetch origin main/);
   assert.match(source, /git reset --hard origin\/main/);
   assert.match(source, /node scripts\/generate-private-profile-stats\.mjs/);
-  assert.match(source, /node scripts\/activate-private-profile-stats\.mjs/);
-  assert.match(source, /git add assets\/github-stats\.svg assets\/github-productive-time\.svg assets\/github-repos-language\.svg assets\/github-activity\.svg README\.md/);
+  assert.doesNotMatch(source, /node scripts\/activate-private-profile-stats\.mjs/);
+  assert.match(source, /node --test tests\/\*\.test\.mjs/);
+  assert.doesNotMatch(source, /git add[^\n]*README\.md/);
+  assert.match(source, /git add assets\/github-stats\.svg assets\/github-productive-time\.svg assets\/github-repos-language\.svg assets\/github-activity\.svg/);
   assert.match(source, /git pull --rebase origin main/);
   assert.doesNotMatch(source, /PROFILE_STATS_TOKEN:\s*\$\{\{ secrets\.GITHUB_TOKEN \}\}/);
 });
@@ -183,7 +185,7 @@ test('profile stats workflow refreshes private-aware cards from the dedicated pr
   assert.match(source, /node scripts\/generate-private-activity-cards\.mjs/);
   assert.match(source, /PROFILE_STATS_TOKEN:\s*\$\{\{ secrets\.PROFILE_STATS_TOKEN \}\}/);
   assert.doesNotMatch(source, /GITHUB_TOKEN:\s*\$\{\{ secrets\.PROFILE_STATS_TOKEN \}\}/);
-  assert.match(source, /git add assets\/github-stats\.svg assets\/github-productive-time\.svg assets\/github-repos-language\.svg assets\/github-activity\.svg README\.md/);
+  assert.match(source, /git add assets\/github-stats\.svg assets\/github-productive-time\.svg assets\/github-repos-language\.svg assets\/github-activity\.svg/);
   assert.doesNotMatch(source, /git add[^\n]*github-streak\.svg/);
 });
 
