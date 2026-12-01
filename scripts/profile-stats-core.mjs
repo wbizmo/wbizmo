@@ -179,3 +179,60 @@ export function renderStatsSvg({
 <text data-testid="rank-grade" class="rank" x="337" y="101" text-anchor="middle">${escapeXml(rank.level)}</text>
 </svg>`;
 }
+
+/**
+ * Retry transient failures per GraphQL query, not the entire generation.
+ * Never return partial GraphQL data or retry authentication failures.
+ */
+export function createGitHubGraphQLClient({
+  token,
+  userAgent,
+  fetchImpl = globalThis.fetch,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  maxAttempts = 4,
+}) {
+  return async function gql(query, variables = {}) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      let response;
+      let failure;
+      try {
+        response = await fetchImpl('https://api.github.com/graphql', {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${token}`,
+            'content-type': 'application/json',
+            'user-agent': userAgent,
+          },
+          body: JSON.stringify({ query, variables }),
+          signal: AbortSignal.timeout(30_000),
+        });
+      } catch (error) {
+        if (!(error instanceof TypeError) && !['TimeoutError', 'AbortError'].includes(error?.name)) throw error;
+        failure = new Error('GitHub GraphQL network request failed', { cause: error });
+      }
+
+      let delay = Math.min(60_000, 2000 * 2 ** (attempt - 1));
+      if (response) {
+        if (response.ok) {
+          const payload = await response.json();
+          if (payload.errors?.length || !payload.data) {
+            throw new Error('GitHub GraphQL request failed; verify PROFILE_STATS_TOKEN permissions and SSO authorization');
+          }
+          return payload.data;
+        }
+        failure = new Error(`GitHub GraphQL request failed with HTTP ${response.status}`);
+        if (response.status !== 429 && ![500, 502, 503, 504].includes(response.status)) throw failure;
+        const retryAfter = response.headers.get('retry-after');
+        if (retryAfter !== null) {
+          const seconds = Number(retryAfter);
+          const serverDelay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(retryAfter) - Date.now();
+          if (Number.isFinite(serverDelay)) delay = Math.max(delay, serverDelay);
+        }
+        await response.body?.cancel().catch(() => {});
+      }
+      if (attempt === maxAttempts || delay > 60_000) throw failure;
+      console.warn(`GitHub GraphQL transient failure; retrying request (attempt ${attempt + 1}/${maxAttempts}) in ${delay}ms`);
+      await sleep(delay);
+    }
+  };
+}
