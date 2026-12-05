@@ -39,7 +39,7 @@ MBA: <strong>Master of Business Administration (MBA), University of East London<
 <p><strong>PUBLISHED PRODUCTS</strong></p>
 
 <!-- npm-lifetime-downloads:start -->
-<p><strong>Total npm downloads (all time):</strong> Awaiting first verified refresh.<br><sub>Combined across Toolip, LaunchStack CLI and AgentKit.</sub></p>
+<p><strong>Total npm downloads (all time): 5,543</strong><br><sub>Combined across Toolip, LaunchStack CLI and AgentKit · npm data through 2026-12-03 (UTC).</sub></p>
 <!-- npm-lifetime-downloads:end -->
 
 <table>
