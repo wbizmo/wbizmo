@@ -42,7 +42,10 @@ test('updates only the managed README block and formats one lifetime total', () 
   const before = 'before\n<!-- npm-lifetime-downloads:start -->\nold\n<!-- npm-lifetime-downloads:end -->\nafter';
   const after = updateReadme(before, { total: 123456, since: '2025-01-01', asOf: '2026-12-04' });
   assert.match(after, /Total downloads across all my npm packages: 123,456/);
-  assert.match(after, /Since January 1, 2025 \(first npm publication\)/);
+  assert.match(after, /All my npm packages since January 1, 2025 \(first npm publication\)/);
+  assert.match(after, /img\.shields\.io\/badge\/Total%20npm%20downloads-123%2C456-CB3837\?style=for-the-badge/);
+  assert.match(after, /Automatically refreshed daily from npm/);
+  assert.match(after, /actions\/workflows\/npm-lifetime-downloads\.yml/);
   assert.match(after, /2026-12-04/);
   assert.throws(() => updateReadme(before, { total: 1, since: '2027-01-01', asOf: '2026-12-04' }), /Invalid lifetime reporting range/);
   assert.ok(after.startsWith('before\n') && after.endsWith('\nafter'));

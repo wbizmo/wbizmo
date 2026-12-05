@@ -39,7 +39,7 @@ MBA: <strong>Master of Business Administration (MBA), University of East London<
 <p><strong>PUBLISHED PRODUCTS</strong></p>
 
 <!-- npm-lifetime-downloads:start -->
-<p><strong>Total downloads across all my npm packages: 5,543</strong><br><sub>Since June 20, 2026 (first npm publication) · Toolip, LaunchStack CLI and AgentKit · npm data through 2026-12-03 (UTC).</sub></p>
+<p><a href="https://github.com/wbizmo/wbizmo/actions/workflows/npm-lifetime-downloads.yml"><img src="https://img.shields.io/badge/Total%20npm%20downloads-5%2C543-CB3837?style=for-the-badge&logo=npm&logoColor=white&labelColor=24292f" alt="Total downloads across all my npm packages: 5,543" /></a><br><sub>All my npm packages since June 20, 2026 (first npm publication) · Toolip, LaunchStack CLI and AgentKit.<br>Automatically refreshed daily from npm · data through 2026-12-03 (UTC).</sub></p>
 <!-- npm-lifetime-downloads:end -->
 
 <table>
