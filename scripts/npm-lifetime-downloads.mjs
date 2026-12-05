@@ -70,7 +70,7 @@ export function updateReadme(readme, { total, since, asOf }) {
   if ([...readme.matchAll(pattern)].length !== 1) throw new Error('Expected exactly one npm lifetime managed block');
   const value = new Intl.NumberFormat('en-US').format(total);
   const badge = 'https://img.shields.io/badge/Total%20npm%20downloads-' + encodeURIComponent(value) + '-CB3837?style=for-the-badge&logo=npm&logoColor=white&labelColor=24292f';
-  return readme.replace(pattern, '<!-- npm-lifetime-downloads:start -->\n<p><a href="https://github.com/wbizmo/wbizmo/actions/workflows/npm-lifetime-downloads.yml"><img src="' + badge + '" alt="Total downloads across all my npm packages: ' + value + '" /></a><br><sub>All my npm packages since ' + sinceLabel + ' (first npm publication) · Toolip, LaunchStack CLI and AgentKit.<br>Automatically refreshed daily from npm · data through ' + asOf + ' (UTC).</sub></p>\n<!-- npm-lifetime-downloads:end -->');
+  return readme.replace(pattern, '<!-- npm-lifetime-downloads:start -->\n<p><a href="https://github.com/wbizmo/wbizmo/actions/workflows/npm-lifetime-downloads.yml"><img src="' + badge + '" alt="Total npm downloads across all 3 packages: ' + value + '" /></a><br><sub>3 packages · Since ' + sinceLabel + ' · Refreshed daily (npm data through ' + asOf + ').</sub></p>\n<!-- npm-lifetime-downloads:end -->');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const model = await collectLifetimeDownloads();
