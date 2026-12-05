@@ -38,6 +38,10 @@ MBA: <strong>Master of Business Administration (MBA), University of East London<
 
 <p><strong>PUBLISHED PRODUCTS</strong></p>
 
+<!-- npm-lifetime-downloads:start -->
+<p><strong>Total npm downloads (all time):</strong> Awaiting first verified refresh.<br><sub>Combined across Toolip, LaunchStack CLI and AgentKit.</sub></p>
+<!-- npm-lifetime-downloads:end -->
+
 <table>
 <tr>
 <td valign="top"><strong><a href="https://www.npmjs.com/package/toolip" target="_blank" rel="noopener noreferrer">Toolip v2.2.1 — Security & Supply-Chain CLI</a></strong><br><sub>Local-first developer security tooling with one resolved npm dependency inventory across vulnerability analysis and dependency-health scoring, including exact transitive package versions, truthful risk scoring, secret and Git/container analysis, SBOMs, hardened encrypted vaults, MCP workspace isolation and transactional security workflows.</sub><br><br><a href="https://www.npmjs.com/package/toolip" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/npm/v/toolip?style=flat-square" alt="Toolip npm version"></a> <a href="https://www.npmjs.com/package/toolip" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/npm/dm/toolip?style=flat-square&label=downloads%2Fmonth" alt="Toolip monthly npm downloads"></a> <a href="https://www.npmjs.com/package/toolip" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/npm-package-CB3837?style=flat-square&logo=npm&logoColor=white" alt="Toolip on npm"></a> <a href="https://github.com/wbizmo/toolip" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/source-GitHub-181717?style=flat-square&logo=github" alt="Toolip source"></a></td>
