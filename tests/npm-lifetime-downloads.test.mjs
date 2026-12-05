@@ -29,7 +29,7 @@ const fixture = ({ truncated = false, failed = false } = {}) => async url => {
 
 test('sums every package and date window through the latest npm reporting day', async () => {
   assert.deepEqual(await collectLifetimeDownloads(fixture()), {
-    total: 403, asOf: '2026-12-04', packages: { toolip: 200, 'launchstack-cli': 200, 'zivora-agentkit': 3 },
+    total: 403, since: '2025-01-01', asOf: '2026-12-04', packages: { toolip: 200, 'launchstack-cli': 200, 'zivora-agentkit': 3 },
   });
 });
 
@@ -40,10 +40,22 @@ test('rejects truncated responses or a failed package instead of publishing part
 
 test('updates only the managed README block and formats one lifetime total', () => {
   const before = 'before\n<!-- npm-lifetime-downloads:start -->\nold\n<!-- npm-lifetime-downloads:end -->\nafter';
-  const after = updateReadme(before, { total: 123456, asOf: '2026-12-04' });
-  assert.match(after, /Total npm downloads \(all time\): 123,456/);
+  const after = updateReadme(before, { total: 123456, since: '2025-01-01', asOf: '2026-12-04' });
+  assert.match(after, /Total downloads across all my npm packages: 123,456/);
+  assert.match(after, /Since January 1, 2025 \(first npm publication\)/);
   assert.match(after, /2026-12-04/);
+  assert.throws(() => updateReadme(before, { total: 1, since: '2027-01-01', asOf: '2026-12-04' }), /Invalid lifetime reporting range/);
   assert.ok(after.startsWith('before\n') && after.endsWith('\nafter'));
-  assert.equal(updateReadme(after, { total: 123456, asOf: '2026-12-04' }), after);
-  assert.throws(() => updateReadme('unmanaged', { total: 1, asOf: '2026-12-04' }), /managed block/);
+  assert.equal(updateReadme(after, { total: 123456, since: '2025-01-01', asOf: '2026-12-04' }), after);
+  assert.throws(() => updateReadme('unmanaged', { total: 1, since: '2025-01-01', asOf: '2026-12-04' }), /managed block/);
+});
+
+test('chooses the earliest registry publication even when it belongs to a later-listed package', async () => {
+  const request = fixture();
+  const model = await collectLifetimeDownloads(async url => {
+    const result = await request(url);
+    if (url === 'https://registry.npmjs.org/launchstack-cli') result.time.created = '2024-12-31T23:59:59Z';
+    return result;
+  });
+  assert.equal(model.since, '2024-12-31');
 });

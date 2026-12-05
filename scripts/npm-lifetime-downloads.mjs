@@ -36,11 +36,14 @@ export async function collectLifetimeDownloads(request = getJson) {
   const asOf = latest.end;
   day(asOf);
   const packages = {};
+  let since = null;
   for (const name of PACKAGES) {
     const encoded = encodeURIComponent(name);
     const meta = await request('https://registry.npmjs.org/' + encoded);
     if (meta.name !== name || typeof meta.time?.created !== 'string') throw new Error('Missing registry creation date for ' + name);
     const created = iso(meta.time.created);
+    // The registry's creation timestamp records the original package publication.
+    if (since === null || created < since) since = created;
     if (created < '2015-01-10') throw new Error('npm lifetime data unavailable before 2015-01-10');
     let subtotal = 0;
     for (const [start, end] of dateWindows(created, asOf)) {
@@ -56,15 +59,17 @@ export async function collectLifetimeDownloads(request = getJson) {
   }
   const total = Object.values(packages).reduce((sum, n) => sum + n, 0);
   if (!Number.isSafeInteger(total)) throw new Error('Download count overflow');
-  return { total, asOf, packages };
+  if (since === null || since > asOf) throw new Error('Invalid lifetime reporting range');
+  return { total, since, asOf, packages };
 }
-export function updateReadme(readme, { total, asOf }) {
-  day(asOf);
+export function updateReadme(readme, { total, since, asOf }) {
+  if (day(since) > day(asOf)) throw new Error('Invalid lifetime reporting range');
+  const sinceLabel = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(day(since));
   if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid total');
   const pattern = /<!-- npm-lifetime-downloads:start -->[\s\S]*?<!-- npm-lifetime-downloads:end -->/g;
   if ([...readme.matchAll(pattern)].length !== 1) throw new Error('Expected exactly one npm lifetime managed block');
   const value = new Intl.NumberFormat('en-US').format(total);
-  return readme.replace(pattern, '<!-- npm-lifetime-downloads:start -->\n<p><strong>Total npm downloads (all time): ' + value + '</strong><br><sub>Combined across Toolip, LaunchStack CLI and AgentKit · npm data through ' + asOf + ' (UTC).</sub></p>\n<!-- npm-lifetime-downloads:end -->');
+  return readme.replace(pattern, '<!-- npm-lifetime-downloads:start -->\n<p><strong>Total downloads across all my npm packages: ' + value + '</strong><br><sub>Since ' + sinceLabel + ' (first npm publication) · Toolip, LaunchStack CLI and AgentKit · npm data through ' + asOf + ' (UTC).</sub></p>\n<!-- npm-lifetime-downloads:end -->');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const model = await collectLifetimeDownloads();
