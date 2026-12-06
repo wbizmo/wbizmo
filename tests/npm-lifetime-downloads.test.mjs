@@ -45,7 +45,7 @@ test('updates only the managed README block and formats one lifetime total', () 
   assert.match(after, /3 packages · Since January 1, 2025/);
   assert.match(after, /img\.shields\.io\/badge\/Total%20npm%20downloads-123%2C456-CB3837\?style=for-the-badge/);
   assert.match(after, /Refreshed daily/);
-  assert.match(after, /actions\/workflows\/npm-lifetime-downloads\.yml/);
+  assert.doesNotMatch(after, /<a\b|href\s*=/i);
   assert.match(after, /2026-12-04/);
   assert.throws(() => updateReadme(before, { total: 1, since: '2027-01-01', asOf: '2026-12-04' }), /Invalid lifetime reporting range/);
   assert.ok(after.startsWith('before\n') && after.endsWith('\nafter'));
