@@ -39,7 +39,7 @@ MBA: <strong>Master of Business Administration (MBA), University of East London<
 <p><strong>PUBLISHED PRODUCTS</strong></p>
 
 <!-- npm-lifetime-downloads:start -->
-<p><img src="https://img.shields.io/badge/Total%20npm%20downloads-5%2C691-CB3837?style=for-the-badge&logo=npm&logoColor=white&labelColor=24292f" alt="Total npm downloads across all 3 packages: 5,691" /><br><sub>3 packages · Since June 20, 2026 · Refreshed daily (npm data through 2026-12-07).</sub></p>
+<p><img src="https://img.shields.io/badge/Total%20npm%20downloads-5%2C711-CB3837?style=for-the-badge&logo=npm&logoColor=white&labelColor=24292f" alt="Total npm downloads across all 3 packages: 5,711" /><br><sub>3 packages · Since June 20, 2026 · Refreshed daily (npm data through 2026-12-08).</sub></p>
 <!-- npm-lifetime-downloads:end -->
 
 <table>
